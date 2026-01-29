@@ -1,73 +1,150 @@
-# React + TypeScript + Vite
+# Kimi POS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Point of Sale (POS) system built with React, TypeScript, and Express.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **POS Interface**: Fast, intuitive checkout experience with product search and cart management
+- **Product Management**: Add, edit, and organize products with categories and stock tracking
+- **Order Management**: View order history with detailed receipts
+- **Dashboard**: Sales analytics with charts and key metrics
+- **Authentication**: Secure user authentication with role-based access
+- **Responsive Design**: Works on desktop and tablet devices
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Frontend
+- React 19 + TypeScript
+- Vite for build tooling
+- Tailwind CSS for styling
+- Zustand for state management
+- React Router for navigation
+- Recharts for data visualization
+- Lucide React for icons
 
-## Expanding the ESLint configuration
+### Backend
+- Express.js + TypeScript
+- Drizzle ORM with SQLite (better-sqlite3)
+- Better Auth for authentication
+- Zod for validation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
+- Node.js 20+
+- npm or pnpm
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository:
+```bash
+git clone https://github.com/RafiulM/kimi-pos.git
+cd kimi-pos
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install frontend dependencies:
+```bash
+npm install
 ```
+
+3. Install backend dependencies:
+```bash
+cd backend
+npm install
+cd ..
+```
+
+4. Set up environment variables:
+```bash
+# Backend
+cp backend/.env.example backend/.env
+# Edit backend/.env and set your secrets
+```
+
+5. Run database migrations:
+```bash
+cd backend
+npm run db:migrate
+cd ..
+```
+
+### Development
+
+Run both frontend and backend concurrently:
+
+```bash
+# Terminal 1 - Backend
+cd backend
+npm run dev
+
+# Terminal 2 - Frontend
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173` and the backend API at `http://localhost:3001`.
+
+### Build for Production
+
+```bash
+# Build frontend
+npm run build
+
+# Build backend
+cd backend
+npm run build
+```
+
+## Project Structure
+
+```
+kimi-pos/
+├── src/                    # Frontend source
+│   ├── features/          # Feature-based modules
+│   │   ├── auth/         # Authentication
+│   │   ├── dashboard/    # Dashboard/analytics
+│   │   ├── orders/       # Order management
+│   │   ├── pos/          # Point of sale interface
+│   │   └── products/     # Product management
+│   ├── shared/           # Shared components and utilities
+│   └── pages/            # Route pages
+├── backend/              # Backend API
+│   ├── src/
+│   │   ├── db/          # Database schema and migrations
+│   │   ├── routes/      # API routes
+│   │   ├── services/    # Business logic
+│   │   └── middleware/  # Express middleware
+│   └── data/            # SQLite database files
+└── dist/                # Production build output
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/health` | Health check |
+| POST | `/api/auth/register` | User registration |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/products` | List all products |
+| POST | `/api/products` | Create product |
+| GET | `/api/orders` | List orders |
+| POST | `/api/orders` | Create order |
+
+## Scripts
+
+### Frontend
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
+
+### Backend
+- `npm run dev` - Start development server with hot reload
+- `npm run build` - Compile TypeScript
+- `npm run start` - Start production server
+- `npm run db:generate` - Generate Drizzle migrations
+- `npm run db:migrate` - Run database migrations
+- `npm run db:studio` - Open Drizzle Studio
+
+## License
+
+MIT
